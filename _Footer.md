@@ -1,0 +1,1 @@
+Sanguity is a beta: keep your original exports and take a backup before upgrading. Not medical advice. · [Repository](https://github.com/sanguity/sanguity) · [Releases](https://github.com/sanguity/sanguity/releases) · [sanguity.com](https://sanguity.com)
