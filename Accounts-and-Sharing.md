@@ -55,21 +55,21 @@ To keep records for someone else (a child, a parent), open the profile menu (top
 
 By default anyone signed in can create profiles. An admin can change that under **Settings → Install → Accounts and sign-in → Sign-in rules → Who may create profiles** (**Everyone signed in** or **Admins only**). With **Admins only**, others ask an admin, who makes the profile and shares it with them.
 
-To switch between profiles, pick one in the profile menu: it switches on every page.
+To switch between profiles, pick one in the profile menu: it switches on every page. (Closing a panel, switching profile or reloading with words typed and unsaved asks first.)
 
 ## Share a profile with another account
 
-A profile's settings and sharing are on its own page: open the profile menu (top left) and choose *name*'s profile, the first item. In this wiki and the README that page is called **Profile**.
+A profile's settings and sharing are on its own page: open the profile menu and choose *name*'s profile, the first item. It has three parts: **About** (About this person, insurance cards, the emergency card, milestones, renaming or deleting it), **Dashboard and labs** and **Sharing**. In this wiki that page is called **Profile**.
 
 To share it (owners only):
 
 1. Make sure the other person has an account on this server (see above).
-2. Open **Profile → Sharing → People**.
+2. Open the profile's page, then **Sharing → People**.
 3. Under **Share with someone**, type their username, pick a role, and press **Share**.
 
 In the same list, an owner can change anyone's role or press **Remove**. Making someone an owner, taking owner away, or changing your own role is asked first, since only another owner can undo it. Anyone can **Leave** a profile shared with them, except its only owner: make someone else an owner first.
 
-When someone is removed or made a viewer, a phone upload secret they made stops working: someone who can change the profile makes a new one under **Sources → Phone and watch**.
+When someone is removed or made a viewer, a phone upload secret they made stops working (the Remove button says so first): someone who can change the profile makes a new one under **Sources → Phone and watch**.
 
 ## A family on one install
 
@@ -80,7 +80,7 @@ A common setup:
 - **A child's profile owned by a parent** and shared with the other parent as **owner** or **editor**.
 - **A relative or caregiver who only needs to look** shares as **viewer**.
 
-Each person's own settings (units, theme, date format, notifications) stay theirs. A profile's settings (Overview tiles, tabs, milestones, ranges) are the profile's, for everyone it's shared with.
+Each person's own settings (units, theme, date format, notifications, under **Settings → You**) stay theirs. A profile's settings (Overview tiles, tabs, milestones, ranges) are the profile's, for everyone it's shared with.
 
 For a child, set the birth date and sex under **Profile → About this person**: Body and activity then shows growth charts.
 
@@ -95,7 +95,7 @@ A **share link** is a read-only, expiring link to chosen parts of a profile, for
 5. Read what the form says anyone holding the link will see, then press **Make the link**.
 6. Copy the link now, or show its QR code: it's shown only this once.
 
-A share link never shows documents, report text, settings or other profiles, and nothing can be changed through it. It stops working when it expires, when any owner presses **Revoke**, or when the owner who made it stops being an owner (for good). Each time it's opened is logged in **Profile → Sharing → Activity**, with the address it came from.
+A share link never shows documents, report text, settings or other profiles, and nothing can be changed through it. The shared page takes the link's token out of its address once it has read it, so a printout doesn't carry a working link. It stops working when it expires, when any owner presses **Revoke**, or when the owner who made it stops being an owner (for good). Each time it's opened is logged in **Profile → Sharing → Activity**, with the address it came from.
 
 The person you send it to has to reach your Sanguity: outside your home network or tailnet, that means HTTPS from the internet. If an admin has set a public address (**Settings → Install → General → Host**), links are made from it, whatever address you opened Sanguity at.
 

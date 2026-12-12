@@ -1,5 +1,11 @@
-Commands on this page are run in the folder that holds your compose file. If yours is named `compose.release.yaml`
-(an install moved from a git checkout), add `-f compose.release.yaml` after `docker compose`.
+Commands on this page are run in the folder that holds your compose file. If it isn't named `compose.yaml` (for example
+you kept the release's as `compose.release.yaml`), add `-f` and its name after `docker compose`.
+
+## Which version is this, and a bug report
+
+Your menu (top of the sidebar, or the phone's **Your menu**) shows the version this server runs, to everyone signed in. **Copy details for a bug report** copies the version, browser, system, screen, light or dark and text size. It is copied and sent nowhere, and it works over plain HTTP too. Paste it into the [bug report](https://github.com/sanguity/sanguity/issues/new?template=bug-report.yml) form, and add what you did and what you expected. Never paste real records into an issue.
+
+On the server, `docker compose exec app python -m server.manage version` prints the same version (a checkout names its last release, `-dev` and the commit where the server can read the checkout; a compose checkout install's app container can't, and says "a checkout").
 
 ## Where the logs are
 
@@ -55,6 +61,9 @@ Look at the end of `docker compose logs app`: the app says why it stopped and wh
   ([[Backups and Restore]]). To start afresh without them, on purpose, move the `profiles/` folder out of the data
   folder and start again.
 - **The password pepper is missing.** Restore the database from a backup.
+- **Setup refuses to run as root.** `PUID` 0 is refused, and the log says so. Set `PUID` and `PGID` to a user and `chown -R` the data, backups, watch and auth folders to that user (see [[Installation]]).
+- **`server-settings.json` can't be read** (damaged, or owned by another user after a `PUID` change). The server stops at start-up and says why in its log, rather than run on the defaults. Give the file back to the app's user (`chown PUID:PGID` on `DATA_DIR/server-settings.json`), restore it from a backup, or start over with `docker compose run --rm app python -m server.manage config reset --all`: see [[Settings and Configuration]].
+- **The all-in-one container stops before writing anything** because `/data` or `/run/secrets/sanguity` isn't a folder mounted from the machine. Mount them (`-v <folder>:/data`).
 - **A setting saved in the app keeps it from working.** A setting that needs a restart and fails goes back to the last
   values that worked by itself, and the bar over Settings → Install says why. For one that locks everyone out, use
   `server.manage config reset` or `SANGUITY_SAVED_SETTINGS=off`: see [[Settings and Configuration]].
@@ -66,11 +75,17 @@ Look at the end of `docker compose logs app`: the app says why it stopped and wh
 - **"This address isn't one of this server's"**: with a public address set, Sanguity answers only at its own names
   (and IP addresses, `localhost` and home-network names like `.local` or `.lan`). Add the address, as you type it in
   the browser (`https://nas.example.com:8443`), to the public addresses.
+- **Signed out with unsaved words?** Two minutes before a sign-in ends the page says so, and what you've written and not saved is kept: save it after signing in again, in a new tab. Signing in again takes you back to the page you asked for.
 - **Locked out entirely**: see [[Settings and Configuration]] for `server.manage config` and
   `SANGUITY_SAVED_SETTINGS=off`. Lost your phone and recovery codes? On the server, run
   `docker compose exec app python -m server.manage disable-2fa NAME`.
 - **Passkeys aren't offered**: they need HTTPS (or `http://localhost`) and a name, not an IP address. See
   [HTTPS and Remote Access](HTTPS-and-Remote-Access) and [Sign-in and Security](Sign-in-and-Security).
+
+## Phone uploads don't show
+
+- **Sources → Phone and watch** says when the phone last sent something. If it says "The receiver got an upload, but this app can't see it", the app and the receiver use different watch folders: give both the same `WATCH_DIR` (the same Watch Data folder on TrueNAS, Unraid or CasaOS) and restart them. See [[Phone and Watch]].
+- Scan the **pairing code** with Life Dashboard's own scanner, not the phone's camera.
 
 ## Offline, and the phone app
 
@@ -88,7 +103,7 @@ This is a beta: keep your original exports whatever happens.
   upload, a decrypted copy sits in the app container's `/tmp`, in memory, so it needs room for the largest upload you
   import. An upload that won't fit is refused, saying how much it needs. In the TrueNAS app, raise **Memory** under
   Resources.
-- **PDF lab reports** (Quest or Labcorp) are Experimental: check each value against the PDF before adding.
+- **PDF lab reports** (Quest or Labcorp) are Experimental: check each value against the PDF before adding. A file named `.zip` that isn't a zip says so.
 - **The format isn't read?** Open a
   [portal-support issue](https://github.com/sanguity/sanguity/issues/new?template=portal-export.yml) with an
   **anonymised** sample. Never attach real records to an issue: issues are public and stay online.
@@ -131,7 +146,7 @@ Anything that runs Docker. The released image is built for x86-64, 64-bit ARM an
 them.
 
 **Is it ready to rely on?**
-It's a first public beta. Keep your original exports, take a backup before upgrading, and check your emergency card
+It's a public beta that a few people now use and test. Keep your original exports, take a backup before upgrading, and check your emergency card
 against your records before relying on it.
 
 ---

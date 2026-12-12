@@ -19,7 +19,9 @@ Put a reverse proxy with a certificate (Caddy, Nginx Proxy Manager, Traefik) in 
 
 If sign-in says "Request refused (cross-site check)", the address you opened it at is missing from the public addresses.
 
-**Phones uploading through your proxy:** if the phone receiver (port 8731) is behind your own HTTPS proxy too, give its address under **Settings → Install → General → Phone receiver → Upload address**, like `https://health.example.com/ingest`.
+**Phones uploading through your proxy:** if the phone receiver (port 8731) is behind your own HTTPS proxy too, give its address under **Settings → Install → General → Phone receiver → Upload address**, like `https://health.example.com/ingest`, and name the proxy there too, under **Receiver's trusted proxies** (applies after a restart).
+
+**Sign-in and plain HTTP:** the sign-in and Settings pages warn when they're opened over plain HTTP from outside the home network or a tailnet. If your proxy sends another name than the one in the browser, that name must be in the public addresses too. To see visitors' real addresses on the device list, trust your proxy in `nginx.conf` (see the comment there; on a release install, mount your own copy over the image's: the README's [Changing nginx's settings on a release install](https://github.com/sanguity/sanguity/blob/main/README.md#changing-nginxs-settings-on-a-release-install)).
 
 **One app per host name is recommended.** Pages of other apps on the same host share Sanguity's origin, so a host name of its own keeps them apart.
 
@@ -50,6 +52,7 @@ Notes:
 - A new value is tried at the next start and kept once the server has run healthy with it. If it fails, the next start goes back to the last values that worked, and a bar over **Settings → Install** says why.
 - **HSTS** (off by default) makes the built-in HTTPS port send `Strict-Transport-Security: max-age=31536000`. A browser that has seen it then uses only HTTPS for the whole host name for a year, whatever the port, so the plain-HTTP web port on that name stops working there, and turning it off doesn't undo that.
 - The certificate and key are in the data folder, so they're in your backups.
+- Built-in HTTPS keeps nginx's limits: a connection's TLS handshake must finish within 60 seconds, a request's head must all arrive within 60 seconds, and its body may not stop arriving for 60 seconds, or the connection is closed; it holds at most 1,024 connections at once. Forwarding headers sent straight to it are dropped.
 
 ## Public addresses
 
@@ -67,11 +70,11 @@ To serve Sanguity at a path such as `https://example.com/sanguity`, set **URL ba
 
 What your reverse proxy forwards depends on the install:
 
-- **Release install, TrueNAS, Unraid, CasaOS:** forward the path as it is, or with the base taken off.
+- **Release install, TrueNAS, Unraid, CasaOS:** the image's nginx serves under the base, so forward the path as it is, or with the base taken off (a proxy that does sends `X-Forwarded-For` or `X-Forwarded-Prefix`, and most do).
 - **Checkout install (`compose.yaml`):** take the base off, or every page is a 404.
 - **Built-in HTTPS** serves under the base itself.
 
-A host name of its own (`health.example.com`) is still recommended over a path.
+A host name of its own (`health.example.com`) is still recommended over a path, since pages of other apps on the same host share Sanguity's origin. Its cookies are named for the base, so changing it signs everyone out.
 
 ## If a setting locks everyone out
 
@@ -82,10 +85,10 @@ docker compose exec app python -m server.manage config show
 docker compose exec app python -m server.manage config reset SETTING
 ```
 
-`config reset` takes away the value saved in the app for one setting (its variable, like `PUBLIC_ORIGINS`); the running app uses the default within seconds. Or start the app with `SANGUITY_SAVED_SETTINGS=off` in `.env` (TrueNAS: Additional Environment Variables; Unraid: add the variable): every value saved in the app is left out until you take the line out again. Sign in, put the setting right, then take the line out and `docker compose up -d`.
+`config reset` takes away the value saved in the app for one setting (its variable, like `PUBLIC_ORIGINS`, or a key like `security.sessionDays`); the running app uses the default within seconds. Or start the app with `SANGUITY_SAVED_SETTINGS=off` in `.env` (TrueNAS: Additional Environment Variables; Unraid: add the variable): every value saved in the app is left out until you take the line out again. Sign in, put the setting right, then take the line out and `docker compose up -d`.
 
 ## To install Sanguity as a phone app
 
 Once Sanguity is on HTTPS: on iPhone, **Add to Home Screen** in Safari's share menu; on Android, **Install app** in Chrome's menu. The app also offers an **Install app** button in the header where the browser can install it, and an **Install on this device** card under **Settings → You → This device**.
 
-**More detail:** [Privacy and security](https://github.com/sanguity/sanguity/blob/main/README.md#privacy-and-security) (Put Sanguity behind HTTPS), [Passkeys](https://github.com/sanguity/sanguity/blob/main/README.md#passkeys), [Install as a phone app](https://github.com/sanguity/sanguity/blob/main/README.md#install-as-a-phone-app), [The server's settings](https://github.com/sanguity/sanguity/blob/main/README.md#the-servers-settings) (URL base, built-in HTTPS), [Share links](https://github.com/sanguity/sanguity/blob/main/README.md#share-links) (the address links are given at, the names it answers at)
+**More detail:** [Privacy and security](https://github.com/sanguity/sanguity/blob/main/README.md#privacy-and-security) (Put Sanguity behind HTTPS), [Passkeys](https://github.com/sanguity/sanguity/blob/main/README.md#passkeys), [Install as a phone app](https://github.com/sanguity/sanguity/blob/main/README.md#install-as-a-phone-app), [The server's settings](https://github.com/sanguity/sanguity/blob/main/README.md#the-servers-settings) (URL base, built-in HTTPS), [Share links](https://github.com/sanguity/sanguity/blob/main/README.md#share-links) (the address links are given at, the names it answers at), [Changing nginx's settings on a release install](https://github.com/sanguity/sanguity/blob/main/README.md#changing-nginxs-settings-on-a-release-install)

@@ -70,7 +70,7 @@ the screen you make it on, so make it on the phone you'll use. It's white on bla
 the screen so the clock and notifications keep the top.
 
 - Turn on **I carry the printed card** to add "More: see the card in my wallet". It's off each time.
-- If everything doesn't fit, sections are cut short with "and N more", and the page says what was cut.
+- The image never cuts a section below its first line, so a person's only allergy and blood type stay on it. If the sections still don't fit, it leaves its QR code off first (the page says so), then uses smaller type. What is still cut says "and N more" (a blood type cut short says "and N more blood types"), and the page says what was cut.
 
 The image file holds only the picture: no hidden data such as a time stamp or a place.
 
@@ -78,7 +78,7 @@ The image file holds only the picture: no hidden data such as a time stamp or a 
 
 Off at first. Turn on **Add a QR code of the card's text** to print one on the card, and tick **On the lock-screen
 image too** for the image. It holds the card's own words, read offline by any phone's camera: never a link, nothing
-online. It holds about 800 characters at most, so it scans at wallet size; the page says what didn't fit (alerts,
+online. Each file's QR code follows its sections: the lock-screen image's holds only the sections on the lock screen, and the printed card's only the printed ones (the editor says what each leaves out). Before 0.3.0 the lock-screen image's held the whole card, including the date of birth and insurance member IDs: **if you put the QR code on a lock-screen image made then, make it again** (**Download image**) and replace the old one on the phone. It holds about 800 characters at most, so it scans at wallet size; the page says what didn't fit (alerts,
 allergies, blood type, contacts and medications go in first).
 
 ## Key documents

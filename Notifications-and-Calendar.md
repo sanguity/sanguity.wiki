@@ -56,7 +56,7 @@ To have your calendar remind you of a medication:
 
 1. Make a calendar feed first (above), with medication reminders on.
 2. Open the medication on the **Medications** tab (or the Timeline); in its details, owners and editors choose **Add a schedule**: times
-   of day with the amount at each, which days, from and (optionally) until.
+   of day with the amount at each, which days, from and (optionally) until. A schedule runs from the medication's start, so one that starts later gives no reminders or missed doses before it.
 3. Leave **Remind me in my calendar** on.
 
 The feed lists each as a repeating event in the time zone it was set in. A reminder ends on its until day, or on the
@@ -70,18 +70,12 @@ Notifications are off by default. Nothing is sent until an admin sets up a notif
 
 **What a notification says.** Only which profile and what kind:
 
-- "Sanguity: new results for Ben"
 - "Sanguity: a dose is due for Ben"
 
 Never a result, a medication, an amount or anything else of the records. Tapping one opens Sanguity, where you sign in
 to see what it is (once a public address is set under **Settings → Install → General → Host**).
 
-**The two kinds:**
-
-- **New results**: when a connected portal's sync brings new records. This needs a connected source, which is
-  **Experimental** and off by default; uploads don't send it.
-- **Dose reminders**: at the times of the medication schedules with Remind me on, in the time zone they were set in.
-  Paused and as-needed lines don't remind.
+**What they're for:** **Dose reminders**, at the times of the medication schedules with Remind me on, in the time zone they were set in. Paused and as-needed lines don't remind. (A **New results** kind, for a connected portal's sync, appears only on an install where connected sources are turned on; they're hidden and **Experimental**, and uploads never send it.)
 
 ### For an admin: set the server
 
@@ -97,7 +91,7 @@ to see what it is (once a public address is set under **Settings → Install →
 1. Open **Settings → You → Notifications** (it appears once an admin has set the server).
 2. In the ntfy app on your phone, subscribe to the address shown under **Your topic** (Subscribe to topic, Use another
    server). **Send a test** checks it arrives.
-3. For each profile you can see, tick **New results** and **Dose reminders** as you like.
+3. For each profile you can see, tick **Dose reminders**.
 
 Your topic is yours alone and can't be guessed; keep its address to yourself, since whoever subscribes to it sees what's
 sent there. If someone else has seen it, choose **Make a new topic** and subscribe again on each device. It's also made

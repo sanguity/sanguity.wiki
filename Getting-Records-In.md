@@ -22,14 +22,14 @@ Watch, sleep and scale readings come from your phone instead: see [[Phone and Wa
 
 ## Upload an export
 
-To upload, choose **Add → Upload files** in the top bar (or **Sources → Upload files**), then pick or drop:
+To upload, choose **Add → Upload files** (on every page; or **Sources → Upload files**), then pick or drop:
 
 - a zip as you downloaded it (no need to unzip it; a phone can upload it as it is),
 - a folder you've unpacked, or
 - single files.
 
-You can also drop files anywhere on a page with the top bar. The upload starts as soon as the files are chosen, and
-one card follows it from Sending to Saved.
+You can also drop files anywhere on a signed-in page. The upload starts as soon as the files are chosen, and
+one card follows it from Sending to Saved. A file named `.zip` that isn't a zip says so.
 
 From an iPhone: in the Health app, tap your picture, then **Export All Health Data**, and upload the zip it makes.
 
@@ -59,6 +59,7 @@ removed. An import you leave half-reviewed waits under **Sources → Overview �
   Tick it to show the two as one result; nothing is merged unless you tick it. A result shown once lists both
   sources, and you can undo the link later from the result's panel.
 - Uploading the same file twice: the second review says it's all already there.
+- A lab draw you add anyway from **Already here** is saved with its text results too.
 
 ## Undo an import
 
@@ -86,7 +87,7 @@ in**).
   already there**.
 - **Save** stores everything as one import, which you can undo from the import history like any other.
 
-A height goes in the profile's page, **About this person**, with its history.
+A height goes in the profile's page, **About → About this person**, with its history.
 
 ## Correct a record
 
@@ -114,8 +115,9 @@ These work but have had the least use. Don't rely on them as your main way in.
   them yet. Sanguity first shows what the link says; fetching it contacts its host, and only when you choose **Fetch
   and preview**. What's fetched is reviewed like an upload.
 - **Experimental: connected sources** (signing in to a patient portal or health plan so records come in on a
-  schedule). Off by default and not recommended yet; an admin turns them on under **Settings → Install → Connected
-  sources (experimental)**. See the README's [Connected sources](https://github.com/sanguity/sanguity/blob/main/README.md#connected-sources).
+  schedule). They're hidden: nothing of them is shown and nobody is contacted for them, and an install that had them on
+  keeps them. Only the command line turns them on, and they're not recommended yet. The README no longer describes
+  them; [docs/connected-sources.md](https://github.com/sanguity/sanguity/blob/main/docs/connected-sources.md) does.
 
 ## Large uploads
 
@@ -143,6 +145,6 @@ To try uploads without your own records first, use the [[Sample Imports]].
 [Supported sources today](https://github.com/sanguity/sanguity/blob/main/README.md#supported-sources-today),
 [Uploading records in the app](https://github.com/sanguity/sanguity/blob/main/README.md#uploading-records-in-the-app),
 [Typing records in](https://github.com/sanguity/sanguity/blob/main/README.md#typing-records-in),
-[Correcting records](https://github.com/sanguity/sanguity/blob/main/README.md#correcting-records),
-[Connected sources](https://github.com/sanguity/sanguity/blob/main/README.md#connected-sources);
-[docs/importers.md](https://github.com/sanguity/sanguity/blob/main/docs/importers.md).
+[Correcting records](https://github.com/sanguity/sanguity/blob/main/README.md#correcting-records);
+[docs/importers.md](https://github.com/sanguity/sanguity/blob/main/docs/importers.md),
+[docs/connected-sources.md](https://github.com/sanguity/sanguity/blob/main/docs/connected-sources.md).

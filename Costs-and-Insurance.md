@@ -59,7 +59,7 @@ To check a provider's bill against what your plan says you owe, open **Costs →
 **Add a bill**: the date of service, the provider, the amount billed, an optional due date and, optionally, the bill's
 file. Sanguity lines it up with the claim of the same provider and date of service (or the one you choose under **Its
 claim**), shows any difference between what was billed and what the plan says you owe, and the payments matched to
-it so far. The bill's file is kept as a document; it's never read for numbers.
+it so far. The bill's file is kept as a document; it's never read for numbers. A bill paid in instalments shows as paid, and an unpaid bill counts as unpaid everywhere. If someone else changed a bill or an insurance plan since you opened the page, your save is refused with **Load it again**, rather than putting back what your page showed.
 
 ## Uploading a payments spreadsheet (CSV)
 
@@ -72,7 +72,7 @@ was paid with and a memo are read where it has them.
 - Sanguity works out which sign is money paid out for the file as a whole. Where the file has both signs, the review
   says how it read them, with a way to flip it.
 - What each payment was for (a premium, the pharmacy, dental, vision, equipment and supplies, or medical bills) is read
-  from a category column, else the memo and payee.
+  from a category column, else the memo and payee. A payee or memo that says only "premium" is filed as medical spending, not as a health insurance premium: use a category such as "Health insurance premiums" (or "insurance premium" in the memo), and import the file again to re-file earlier rows.
 - HSA and FSA tags come from what it was paid with.
 
 ## The tax-year report

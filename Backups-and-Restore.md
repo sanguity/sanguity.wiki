@@ -1,8 +1,8 @@
 Health records are worth more than uptime: keep copies off this machine. Sanguity is a beta, so also keep your
 original exports; Sanguity shouldn't be your only copy.
 
-The commands on this page are run in the folder that holds your compose file. If yours is named
-`compose.release.yaml` (an install moved from a git checkout), add `-f compose.release.yaml` after `docker compose`.
+The commands on this page are run in the folder that holds your compose file. If it isn't named `compose.yaml`
+(for example you kept the release's as `compose.release.yaml`), add `-f` and its name after `docker compose`.
 
 ## What to back up
 
@@ -19,7 +19,7 @@ install the key folder is `./auth` (`AUTH_DIR`) and `sources.json` is in `./conf
 
 **In the app** (admins): **Settings → Install → Backups**.
 
-- **Back up now** makes one in the background.
+- **Back up now** makes one in the background. The update notice (see [[Updating]]) has the same button, with when the last backup was taken.
 - **Schedule**: off, daily or weekly. The app makes one when the newest is a day or a week old, and keeps the
   newest N, deleting older `sanguity-backup-*.tar.gz` files from the folder and nothing else.
 - The page shows when the newest backup was made, its size and the folder it went to, and warns when it's late
@@ -33,6 +33,8 @@ docker compose exec app python -m server.manage backup
 
 This writes one checked archive to `BACKUP_DIR`. It is safe while the app runs and phones upload. Add `--keep 14`
 to keep only the newest 14.
+
+**The phone and watch data** is in every backup: for each profile, the receiver's database (`watch.db`, still encrypted) and every upload it archived (`raw/`). Its summaries and `keys/` aren't copied: they're made again. **Settings → Install → Backups** says what the next backup takes, and when the receiver last saved.
 
 **From cron on the host** (on TrueNAS: **System > Advanced > Cron Jobs**). Settings → Install → Backups shows these
 backups too, and warns when the newest is over a week old:
@@ -97,31 +99,38 @@ docker compose run --rm --no-deps app python -m server.manage restore /backups/s
 docker compose up -d
 ```
 
-A restore checks the backup opens with the key before replacing anything. On the all-in-one container (Unraid), stop
-it, run the restore with the same folders, and start it again.
+A restore checks the backup opens with the key before replacing anything. The image starts as root; a `server.manage` command run as root becomes the data folder's owner (`PUID:PGID`) first, and says so, so what it writes is the app's to open.
+
+On the all-in-one container (Unraid), stop it, run the restore in a container of its own with the same folders, and start it again (Unraid's default folders; the backup must be readable by the app's user, as its own backups are):
+
+```sh
+docker stop Sanguity
+docker run --rm -it -v /mnt/user/appdata/sanguity/data:/data -v /mnt/user/appdata/sanguity-key:/run/secrets/sanguity \
+  -v /mnt/user/appdata/sanguity/backups:/backups -v /mnt/user/appdata/sanguity/watch:/watch ghcr.io/sanguity/sanguity \
+  python3 -m server.manage restore /backups/sanguity-backup-YYYYMMDD-HHMMSS.tar.gz
+docker start Sanguity
+```
 
 **What a restore brings back: records only.** Who may get in stays as it is now:
 
 - Accounts and their passwords, passkeys and two-factor sign-in, who may see each profile, share links, calendar
-  feeds, phone upload secrets and connected sources' sign-ins all stay as they are now. A link revoked, a member
+  feeds and phone upload secrets all stay as they are now. A link revoked, a member
   removed or a password changed after the backup was made stays so.
 - Each profile's cycle tracking stays as it is now, on or off.
-- The server's own settings saved in the app stay as they are now too.
+- The server's own settings saved in the app stay as they are now too: those on **Settings → Install → General**, any other install-wide setting, the backup schedule and how many backups it keeps, those that need a restart (`server-settings.json`) and built-in HTTPS's certificate and key.
 - Everyone is signed out.
 - A profile deleted since comes back with nobody given access to it: an admin gives it an owner under **Settings →
   Install → Accounts and sign-in** (Profiles without an owner). A profile made since isn't in the backup. The restore
   names both.
 - A backup from an older version is upgraded when the app starts.
 
-**On a new machine** (no database to replace), everything comes from the backup as it was then, the server's settings
-included, and the restore says so. Check the accounts and each profile's sharing before you share the address again.
+**On a new machine** (no database to replace, or one that can't be read, or one of another install), everything comes from the backup as it was then, the server's settings included, and the restore says so. Check the accounts and each profile's sharing before you share the address again. On a new machine, start the container once before the restore (its setup makes the folders and hands them to `PUID:PGID`), then stop it: with a data folder that's root's or not there yet, the restore runs as root, says so, and leaves files the app can't open.
 
 **What a restore replaced** is moved to `DATA_DIR/before-restore-<time>/`. It may hold profiles deleted since, so the
 app deletes it 30 days after the restore; **Settings → Install → Backups** lists it, with **Delete now**. No backup
 includes it.
 
-**The phone and watch data** in a backup goes to the watch receiver, which puts it back when it starts. If the
-receiver was left running:
+**The phone and watch data** in a backup goes to `WATCH_DIR/keys/restore/`, and the receiver puts it back when it starts, moving what it had to `WATCH_DIR/before-restore-<time>/`, which it deletes 30 days later. If the receiver was left running:
 
 ```sh
 docker compose restart receiver
@@ -136,7 +145,7 @@ docker compose exec app python -m server.manage backup
 ```
 
 Going back to an older version isn't supported: restore the backup you took before upgrading instead. The steps for
-upgrading are on [Updating](Updating). Read the
+upgrading are on [[Updating]]. Read the
 **Upgrade notes** in [CHANGELOG.md](https://github.com/sanguity/sanguity/blob/main/CHANGELOG.md) for every release since
 yours first.
 

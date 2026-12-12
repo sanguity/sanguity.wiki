@@ -29,7 +29,10 @@ key on first start. The watch receiver encrypts what it keeps in `WATCH_DIR` wit
   reading.
 - **Failed sign-ins** are throttled and logged, and admins see a notice over Settings → Install. Nothing is sent
   outside the server.
+- **Photos on a journal entry** are stored with their location data taken out, and a JPEG's embedded thumbnail, which can hold the picture as it was before a crop, is removed too.
 - **Admins manage accounts, not records:** being an admin doesn't show anyone's records.
+- **Settings that can't be read fail closed.** If a server settings file can't be read, a running server keeps the values it has and refuses changes, and one starting without a good copy refuses to start, rather than quietly run on defaults that drop the outbound proxy or raise the upload limits (see [[Settings and Configuration]]).
+- **Tight containers.** Every container drops all Linux capabilities, in a release install the web container sees only its own folder, read-only, and setup refuses to run as root (`PUID` 0).
 - A **"What is this test?"** link beside a lab is opened by your browser, in a new tab, only when you follow it. It
   is the page's own address alone: nothing about the result or the person goes with it.
 
@@ -44,8 +47,8 @@ Each of these happens only once someone turns it on or asks for it:
 | **Notifications** (your own ntfy server) | that server | for the notifications people turn on; a notification says only which profile and what kind |
 | **Text recognition languages** | raw.githubusercontent.com | for a language file an admin asks for, once downloading them is turned on |
 | **SMART Health Links** (Experimental) | the link's host, and any other server the link names | only after you confirm each one; HTTPS only |
-| **Connected sources** (Experimental, off by default) | that vendor only | when an admin sets one up and tests it, when someone connects a profile, and on the sync schedule after that |
-| **Provider directory** (Experimental, part of connected sources) | open.epic.com and raw.githubusercontent.com | when an admin presses Add the lists or Update now, or weekly once an admin turns that on |
+
+**Connected sources** (portals and health plans) are experimental and hidden, off unless turned on from the command line. While they're off, nobody is contacted for them and Outside connections doesn't list them.
 
 **To see and control them:** **Settings → Install → Outside connections** (admins) lists every host the install may
 contact, grouped by purpose, with when each was last contacted. There an admin can:
@@ -64,7 +67,7 @@ stops all contact with it. Each host contacted is also in the profile's activity
 
 - **Share links** (Profile → Sharing → Share links, owners): a read-only, expiring link to the sections, labs and dates
   you choose. The form says what anyone holding the link will see. Revoke it any time; every view is logged.
-- **Calendar feeds** (Profile → Sharing → Calendar feed; see [Accounts and Sharing](Accounts-and-Sharing)): events say only "Appointment" or "Labs expected" unless you
+- **Calendar feeds** (Profile → Sharing → Calendar feed; see [[Accounts and Sharing]]): events say only "Appointment" or "Labs expected" unless you
   choose full details, since calendars often sync to a phone maker's or email provider's cloud. Results and diagnoses
   are never included.
 
@@ -103,7 +106,7 @@ the backups made before until those backups are deleted. Export the profile firs
 
 ## Signing in safely
 
-- Passwords are hashed with Argon2id, at least 15 characters (8 with two-factor sign-in on); passwords found in
+- Passwords are hashed with Argon2id, at least 12 characters (8 with two-factor sign-in on); passwords found in
   public breaches are refused, checked against a list on your server.
 - Turn on two-factor sign-in or add a passkey under **Settings → You → Sign-in and security**, where you can also see
   and sign out your sessions.

@@ -12,7 +12,7 @@ Use the forms on GitHub:
 - An export that doesn't import: [portal-support issue](https://github.com/sanguity/sanguity/issues/new?template=portal-export.yml),
   with an anonymised sample (below)
 
-Say which version you run (an admin sees it under Settings → Install → About) and what you did. Screenshots should show the demo
+Say which version you run (your menu shows it, with **Copy details for a bug report**) and what you did. Screenshots should show the demo
 profile's fictional data, never yours.
 
 ## Reporting a security problem
@@ -76,11 +76,11 @@ current with it:
 
 ```sh
 git clone https://github.com/<your-name>/sanguity.git && cd sanguity
-git remote add upstream https://github.com/sanguity/sanguity.git   # later: git fetch upstream && git rebase upstream/main
+git remote add upstream https://github.com/sanguity/sanguity.git   # later: git fetch upstream && git rebase upstream/dev
 pip install --require-hashes -r requirements-dev.txt && playwright install chromium   # exact, hash-checked versions
 python3 -I demo/generate.py dev-data/build --watch dev-data/watch                       # fictional demo data
 SANGUITY_DATA=dev-data SANGUITY_KEY_FILE=dev-keys/data_key SANGUITY_RECORDS=dev-data/records \
-  SANGUITY_WATCH_FILE=dev-data/watch/daily.json SANGUITY_SERVE_STATIC=1 PORT=8000 python3 -m server
+  SANGUITY_WATCH_FILE=dev-data/watch/daily.json SANGUITY_SERVE_STATIC=1 HOST=127.0.0.1 PORT=8000 python3 -m server
 ```
 
 Open `http://127.0.0.1:8000/` and enter the setup code from the output to create the first account; it owns the demo
@@ -122,15 +122,19 @@ CONTRIBUTING.md lists every suite.
 - **Not medical advice.** Sanguity shows what the records say; it doesn't diagnose, interpret or recommend, and its
   wording shouldn't either.
 
+## Branches
+
+`main` is the latest release, so its README and docs match what people install; only a release or a `hotfix/...` fix goes into it. `dev` is where the next release is built, and every pull request targets it.
+
 ## How changes are reviewed
 
-1. For anything bigger than a small fix, open or find an issue first, so the approach can be agreed.
-2. Work on a branch in your fork, push it there, and open a pull request from it against `main` of
+1. Importers, condition presets, lab names and spellings, and "What is this test?" pages are welcome as pull requests. For anything else, a small fix too, ask in the issue first (open one if there is none) and wait for a maintainer's yes. A pull request nobody agreed to may be closed without review.
+2. Work on a branch in your fork, push it there, and open a pull request from it against **`dev`** of
    `sanguity/sanguity`. Keep it to one change, say what it does and why, link the issue (`Closes #123`), and include
    a screenshot of the demo data for a visible change. Tick **Allow edits by maintainers**, so a small fix can be
    made on your branch rather than asked for.
 3. Update the README or the docs in the same pull request when behaviour changes.
-4. CI must pass. A maintainer reviews it, and for a front-end change also tries it at phone width (375 px) and in dark
+4. CI must pass. For an outside contributor's pull request, GitHub waits for a maintainer to approve its CI run before it starts. A maintainer reviews it, and for a front-end change also tries it at phone width (375 px) and in dark
    mode.
 5. Once approved, a maintainer squash-merges it.
 

@@ -6,11 +6,11 @@ README saying what each brings in and what the review is expected to say.
 ## Get the pack
 
 Download `sanguity-sample-imports.zip` from the assets of the
-[0.2.1 release](https://github.com/sanguity/sanguity/releases/tag/v0.2.1) and unzip it once. It holds a
+[0.2.1 release](https://github.com/sanguity/sanguity/releases/tag/v0.2.1), the release that carries the pack (0.3.0 and 0.3.7 don't attach it), and unzip it once. It holds a
 `sanguity-sample-imports/` folder with a `README.md` and 27 numbered zips, `01-epic-mychart-export.zip` to
 `27-sanguity-data-folder.zip`. Don't unzip those: each one is a single upload.
 
-Or build it from a checkout of the repository (Python 3, standard library only):
+Or build it from a checkout of the repository at 0.3.7 (Python 3, standard library only), which makes the pack from that version's own test samples:
 
 ```sh
 python3 -I tools/make_samples.py [OUT_DIR]      # default dist/ (not committed: .gitignore)

@@ -1,6 +1,6 @@
 Sanguity has install templates for TrueNAS, Unraid and CasaOS (also ZimaOS) in the repository's [`deploy/`](https://github.com/sanguity/sanguity/tree/main/deploy) folder. Each runs the published image, `ghcr.io/sanguity/sanguity`, with the same folders and ports as the Docker Compose install ([[Installation]]).
 
-> **None of them is in its app catalog yet.** Until they are, install them by hand, as below.
+> **None of them is in its app catalog yet.** Until they are, install them by hand, as below. Each runs the 0.3.7 image (Unraid's follows `latest`).
 
 > **Sanguity is in beta.** Keep your original exports: Sanguity shouldn't be your only copy of your records.
 
@@ -9,7 +9,8 @@ Sanguity has install templates for TrueNAS, Unraid and CasaOS (also ZimaOS) in t
 - The web app on port **8730** and the phone uploads on port **8731**.
 - Folders for the data, the backups, the watch and scale data, and (optional, read-only) record exports and configuration files.
 - **A separate folder for the encryption key**, apart from the data and its backups.
-- Your time zone, and the user and group the app runs as.
+- Your time zone, and the user and group the app runs as. The user can't be root: setup refuses `PUID` 0.
+- Tight limits on every container: all Linux capabilities dropped, none gained back, and the web container given only the data folder's `web/` folder, read-only.
 - Built-in HTTPS on the app's port 8443, not published until you turn it on (see [[HTTPS and Remote Access]]).
 
 Every other setting is changed in the app, under **Settings → Install**.
@@ -45,14 +46,14 @@ Sanguity writes its backups to the backups folder on the schedule set under **Se
 
 1. In TrueNAS, go to **Apps → Discover → ⋮ → Install via YAML**.
 2. Paste the release's compose file, [`compose.release.yaml`](https://github.com/sanguity/sanguity/releases/latest/download/compose.release.yaml) (it names that release's version).
-3. Replace each `${...}` with its value, or with the default after `:-`, and use absolute host paths. Point the key folder (`AUTH_DIR`) at a dataset outside the data's. Keep the version in the image line (for example `ghcr.io/sanguity/sanguity:0.2.1`) rather than `latest`, so you choose when to upgrade (see [[Updating]]).
+3. Replace each `${...}` with its value, or with the default after `:-`, and use absolute host paths. Point the key folder (`AUTH_DIR`) at a dataset outside the data's. Keep the version in the image line (for example `ghcr.io/sanguity/sanguity:0.3.7`; the downloaded file already names its own) rather than `latest`, so you choose when to upgrade (see [[Updating]]).
 4. After installing, the setup code is in the logs of the app container (**Apps → Sanguity → Workloads → app → logs**).
 
 **Memory (catalog app):** an import reads its upload in memory. The app's `/tmp` is half its memory limit (1 GiB of the 2 GiB default). To import an upload larger than that (an Apple Health export unpacks to several times its zip), raise **Memory** under Resources.
 
 ## Unraid
 
-**What it gives you:** one container running the image's default command, which starts setup, then the app, the web server and the phone receiver together. Its root filesystem is read-only and it restarts unless stopped.
+**What it gives you:** one container running the image's default command, which starts setup, then the app, the web server and the phone receiver together. Its root filesystem is read-only and it restarts unless stopped. It drops every capability and can't gain one, adding back only what its root start-up needs (`--cap-drop ALL`, `--cap-add CHOWN`, `DAC_OVERRIDE`, `FOWNER`, `SETUID`, `SETGID` and `KILL`, `--security-opt no-new-privileges`); these are the template's **ExtraParams**.
 
 | Setting | Container | Default on the server |
 |---|---|---|
@@ -75,6 +76,8 @@ Sanguity writes its backups to the backups folder on the schedule set under **Se
 3. The setup code is in the container's log, and in `data/setup-code.txt`.
 
 The template uses the `latest` image, so it follows releases.
+
+**An existing Unraid container keeps its own ExtraParams.** Updating the container doesn't rewrite them, so the template's capability and `no-new-privileges` flags above reach only new installs. To have them on an existing one, copy the template's ExtraParams into the container's settings (its **Extra Parameters**). `PUID` can't be 0 here either; the default is 99 (`nobody`) and `PGID` 100 (`users`).
 
 **Commands** from the README run with `docker exec` as the app's user, for example:
 
@@ -105,7 +108,7 @@ If you back up `appdata/sanguity` (for example with the Appdata Backup plugin), 
 2. Paste [`deploy/casaos/Sanguity/docker-compose.yml`](https://github.com/sanguity/sanguity/blob/main/deploy/casaos/Sanguity/docker-compose.yml) and install.
 3. The setup code is in the logs of `sanguity-app`, and in `/DATA/AppData/sanguity/data/setup-code.txt`.
 
-The CasaOS file names a fixed version (`0.2.1` today). To update, see [[Updating]].
+The CasaOS file names a fixed version (`0.3.7` today). To update, see [[Updating]].
 
 ## After installing
 
